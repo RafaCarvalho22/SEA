@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="js/tema.js"></script>
+<script src="js/i18n.js"></script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>SEA — Login do Operador</title>
+<link rel="stylesheet" href="css/global.css">
+<link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+<main class="tela-login">
+
+  <section class="login-lateral">
+    <div class="login-lateral__marca">
+      <div class="marca-mark">SEA</div>
+      <div>
+        <strong>SEA</strong>
+        <span>Sistema de Emergência Acessível</span>
+      </div>
+    </div>
+
+    <div class="login-lateral__mensagem">
+      <h1>Central de Atendimento SEA</h1>
+      <p>Painel do operador para receber, acompanhar e responder às ocorrências
+        de emergência registradas pelos cidadãos em tempo real.</p>
+    </div>
+
+    <div class="login-lateral__rodape">
+      Acesso restrito a operadores autorizados da central de atendimento.
+    </div>
+  </section>
+
+  <section class="login-conteudo">
+    <div class="login-form-wrap">
+      <h2>Entrar no painel</h2>
+      <p class="subtitulo">Use sua matrícula ou e-mail institucional para acessar.</p>
+
+      <div class="login-erro" id="loginErro">E-mail/matrícula ou senha inválidos.</div>
+
+      <form id="formLogin" novalidate>
+        <div class="campo">
+          <label for="campoEmail">E-mail ou matrícula</label>
+          <input type="text" id="campoEmail" name="email" autocomplete="username"
+                 placeholder="operador@sea.gov.br ou matrícula" required aria-required="true">
+        </div>
+
+        <div class="campo">
+          <label for="campoSenha">Senha</label>
+          <input type="password" id="campoSenha" name="senha" autocomplete="current-password"
+                 placeholder="••••••••" required aria-required="true">
+        </div>
+
+        <div class="login-linha-extra">
+          <label style="display:flex;align-items:center;gap:6px;font-weight:500;color:var(--cor-texto-suave);">
+            <input type="checkbox" id="lembrar" style="width:auto;"> Lembrar-me
+          </label>
+          <a href="#" id="linkEsqueciSenha">Esqueci minha senha</a>
+        </div>
+
+        <button type="submit" class="botao botao--primario" id="btnEntrar">Entrar</button>
+      </form>
+
+      <div class="central-info">
+        🛈 Ambiente de demonstração — use qualquer e-mail e senha com 4+ caracteres para simular o login.
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

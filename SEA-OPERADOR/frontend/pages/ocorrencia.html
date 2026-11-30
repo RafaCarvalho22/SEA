@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="../js/tema.js"></script>
+<script src="../js/i18n.js"></script>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<title>SEA — Atendimento da Ocorrência</title>
+<link rel="stylesheet" href="../css/global.css">
+<link rel="stylesheet" href="../css/ocorrencia.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__logo">
+      <div class="sidebar__logo-mark">SEA</div>
+      <div class="sidebar__logo-text">
+        <strong>SEA</strong>
+        <span>Central de Atendimento</span>
+      </div>
+    </div>
+
+    <ul class="nav-menu">
+      <li class="oculto"><a href="dashboard.html" id="linkDashboardMenu"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</a></li>
+      <li><a href="ocorrencias.html"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Ocorrências</a></li>
+      <li><a href="atendimento.html"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-4-1L3 20l1-5.5A8.5 8.5 0 1 1 21 11.5Z"/></svg>Em atendimento</a></li>
+      <li><a href="historico.html"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Histórico</a></li>
+      <li class="oculto"><a href="logs.html" id="linkLogsMenu"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 10h16M4 15h10"/><circle cx="18" cy="17" r="3"/></svg>Logs</a></li>
+      <li class="oculto"><a href="coordenacao.html" id="linkCoordenacaoMenu"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 11l2 2 4-4"/></svg>Coordenação</a></li>
+    </ul>
+
+    <div class="nav-menu__sair">
+      <a href="#" id="btnSair"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>Sair</a>
+    </div>
+  </aside>
+
+  <div class="conteudo">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="botao-menu-mobile" id="btnMenuMobile" aria-label="Abrir menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <span class="topbar__titulo">Atendimento</span>
+      </div>
+      <div class="topbar__acoes">
+        <span class="status-online">Online</span>
+        <button class="btn-icone" id="btnNotificacoes" aria-label="Notificações">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+          <span class="badge-contador" id="badgeNotificacoes" style="display:none;">0</span>
+        </button>
+        <a class="topbar__operador" href="perfil.html">
+          <div class="avatar" id="avatarOperador">RA</div>
+          <div>
+            <div class="nome" id="nomeOperadorTopo">Operador</div>
+            <div class="cargo">Operador de Central</div>
+          </div>
+        </a>
+      </div>
+    </header>
+
+    <main class="pagina" id="paginaOcorrencia">
+      <p id="carregando">Carregando ocorrência...</p>
+    </main>
+  </div>
+</div>
+
+<!-- Modelo (template) da tela de atendimento, preenchido via JS -->
+<template id="templateOcorrencia">
+  <div class="cabecalho-ocorrencia">
+    <div>
+      <div class="cabecalho-ocorrencia__numero" data-campo="id"></div>
+      <h2 data-campo="tipo"></h2>
+    </div>
+    <div class="cabecalho-ocorrencia__badges">
+      <span data-campo="badgePrioridade"></span>
+      <span data-campo="badgeStatus"></span>
+    </div>
+    <div class="cabecalho-ocorrencia__acoes">
+      <button class="botao botao--primario oculto" id="btnAssumir">Assumir ocorrência</button>
+      <button class="botao botao--secundario oculto" id="btnTransferir">Transferir p/ operador</button>
+      <button class="botao botao--secundario oculto" id="btnTransferirSetor">Transferir p/ setor</button>
+      <button class="botao botao--secundario oculto" id="btnAdicionarSetor">Chamar outro setor</button>
+      <button class="botao botao--fantasma oculto" id="btnCancelar">Cancelar ocorrência</button>
+      <button class="botao botao--perigo oculto" id="btnFinalizar">Finalizar ocorrência</button>
+      <button class="botao botao--fantasma oculto" id="btnSuspenderCidadao">Suspender usuário (trote)</button>
+    </div>
+  </div>
+
+  <div class="grade-atendimento">
+
+    <div class="coluna-info">
+
+      <section class="card">
+        <div class="card__cabecalho"><h3>Informações da ocorrência</h3></div>
+        <div class="corpo-cartao">
+          <div class="linha-info"><span>Data e hora</span><strong data-campo="dataHora"></strong></div>
+          <div class="linha-info"><span>Cidadão</span><button type="button" class="nome-clicavel" id="btnDadosMedicosInfo" data-campo="cidadaoNome"></button></div>
+          <div class="linha-info"><span>Telefone</span><strong data-campo="cidadaoTelefone"></strong></div>
+          <div class="linha-info"><span>Atendido por</span><strong data-campo="operadorNome"></strong></div>
+          <p class="descricao-ocorrencia" data-campo="descricao"></p>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card__cabecalho"><h3>Setores envolvidos</h3></div>
+        <div class="corpo-cartao">
+          <div class="lista-setores" data-campo="listaSetores"></div>
+        </div>
+      </section>
+
+      <section class="card oculto" data-campo="secaoResolucao">
+        <div class="card__cabecalho"><h3>Descrição da resolução</h3></div>
+        <div class="corpo-cartao">
+          <p class="descricao-ocorrencia" data-campo="resolucao"></p>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card__cabecalho"><h3>Localização da ocorrência</h3></div>
+        <div class="corpo-cartao">
+          <div class="linha-info"><span>Endereço</span><strong data-campo="endereco"></strong></div>
+          <div class="linha-info"><span>Latitude</span><strong data-campo="lat"></strong></div>
+          <div class="linha-info"><span>Longitude</span><strong data-campo="lng"></strong></div>
+          <div id="mapaLocalizacao" class="mapa-localizacao" data-campo="mapa"></div>
+        </div>
+      </section>
+
+      <section class="card" data-campo="secaoImagens">
+        <div class="card__cabecalho"><h3>Arquivos enviados</h3></div>
+        <div class="corpo-cartao">
+          <div class="grade-imagens" data-campo="imagens"></div>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="coluna-chat">
+      <section class="card painel-chat">
+        <div class="chat-cabecalho">
+          <div class="avatar" data-campo="avatarCidadao"></div>
+          <div>
+            <button type="button" class="nome-clicavel" id="btnDadosMedicosChat" data-campo="cidadaoNomeChat"></button>
+            <div class="chat-status">Online</div>
+          </div>
+        </div>
+
+        <div class="chat-mensagens" id="chatMensagens" aria-live="polite"></div>
+
+        <form class="chat-form" id="formChat" style="position:relative;">
+          <div class="emoji-picker oculto" id="emojiPicker">
+            <button type="button" data-emoji="😀">😀</button>
+            <button type="button" data-emoji="🙂">🙂</button>
+            <button type="button" data-emoji="😉">😉</button>
+            <button type="button" data-emoji="😍">😍</button>
+            <button type="button" data-emoji="😢">😢</button>
+            <button type="button" data-emoji="😱">😱</button>
+            <button type="button" data-emoji="😡">😡</button>
+            <button type="button" data-emoji="👍">👍</button>
+            <button type="button" data-emoji="👎">👎</button>
+            <button type="button" data-emoji="🙏">🙏</button>
+            <button type="button" data-emoji="💪">💪</button>
+            <button type="button" data-emoji="⚠️">⚠️</button>
+            <button type="button" data-emoji="✅">✅</button>
+            <button type="button" data-emoji="❌">❌</button>
+            <button type="button" data-emoji="📍">📍</button>
+            <button type="button" data-emoji="📞">📞</button>
+            <button type="button" data-emoji="🕐">🕐</button>
+            <button type="button" data-emoji="🚑">🚑</button>
+            <button type="button" data-emoji="🚒">🚒</button>
+            <button type="button" data-emoji="🚓">🚓</button>
+          </div>
+
+          <button type="button" class="chat-icone-acao" id="btnEmoji" title="Emoji" aria-label="Inserir emoji">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg>
+          </button>
+          <button type="button" class="chat-icone-acao" id="btnAnexo" title="Anexar imagem" aria-label="Anexar imagem">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.4 11.5-8.9 8.9a5 5 0 0 1-7.1-7.1l8.9-8.9a3.5 3.5 0 0 1 5 5l-8.9 8.9a2 2 0 0 1-2.8-2.8l8-8"/></svg>
+          </button>
+          <button type="button" class="chat-icone-acao" id="btnImagem" title="Enviar imagem" aria-label="Enviar imagem">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          </button>
+          <input type="file" id="inputArquivoImagem" accept="image/png, image/jpeg, image/gif, image/webp" style="display:none;">
+          <input type="text" id="inputMensagem" placeholder="Digite sua mensagem..." aria-label="Digite sua mensagem" autocomplete="off">
+          <button type="submit" class="botao botao--primario" id="btnEnviarMensagem">Enviar</button>
+        </form>
+      </section>
+    </div>
+
+  </div>
+</template>
+
+<!-- Modal de confirmação para finalizar ocorrência -->
+<div class="overlay-modal oculto" id="modalFinalizar">
+  <div class="modal">
+    <h3>Finalizar ocorrência</h3>
+    <p>Após finalizada, o chat ficará disponível apenas para consulta.</p>
+    <div class="campo">
+      <label for="campoResolucaoFinalizar">Descreva o que foi resolvido</label>
+      <textarea id="campoResolucaoFinalizar" rows="3" placeholder="Ex.: Vítima atendida e encaminhada ao hospital X..."></textarea>
+    </div>
+    <p class="oculto" id="avisoFinalizar" style="color:var(--cor-critico);font-size:0.7812rem;margin-top:-10px;"></p>
+    <div class="modal__acoes">
+      <button class="botao botao--secundario" id="btnCancelarFinalizar">Cancelar</button>
+      <button class="botao botao--perigo" id="btnConfirmarFinalizar">Finalizar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de confirmação para cancelar ocorrência -->
+<div class="overlay-modal oculto" id="modalCancelar">
+  <div class="modal">
+    <h3>Cancelar ocorrência</h3>
+    <p>Ela será movida para o histórico e não poderá mais ser atendida.</p>
+    <div class="campo">
+      <label for="campoResolucaoCancelar">Descreva o motivo do cancelamento</label>
+      <textarea id="campoResolucaoCancelar" rows="3" placeholder="Ex.: Trote, endereço não localizado, ocorrência duplicada..."></textarea>
+    </div>
+    <p class="oculto" id="avisoCancelar" style="color:var(--cor-critico);font-size:0.7812rem;margin-top:-10px;"></p>
+    <div class="modal__acoes">
+      <button class="botao botao--secundario" id="btnFecharCancelar">Voltar</button>
+      <button class="botao botao--perigo" id="btnConfirmarCancelar">Cancelar ocorrência</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de transferência de ocorrência -->
+<div class="overlay-modal oculto" id="modalTransferir">
+  <div class="modal">
+    <h3>Transferir para operador</h3>
+    <p>Selecione o operador do seu setor que vai continuar este atendimento.</p>
+    <div class="campo">
+      <label for="selectOperadorDestino">Operador de destino</label>
+      <select id="selectOperadorDestino"></select>
+    </div>
+    <p class="oculto" id="avisoTransferir" style="color:var(--cor-critico);font-size:0.7812rem;margin-top:-10px;"></p>
+    <div class="modal__acoes">
+      <button class="botao botao--secundario" id="btnFecharTransferir">Cancelar</button>
+      <button class="botao botao--primario" id="btnConfirmarTransferir">Transferir</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de transferência para outro setor -->
+<div class="overlay-modal oculto" id="modalTransferirSetor">
+  <div class="modal">
+    <h3>Transferir para outro setor</h3>
+    <p>A ocorrência sai do seu setor, fica sem operador e volta para "Aguardando" no setor escolhido — não é preciso indicar um operador específico.</p>
+    <div class="campo">
+      <label for="selectSetorDestino">Setor de destino</label>
+      <select id="selectSetorDestino"></select>
+    </div>
+    <p class="oculto" id="avisoTransferirSetor" style="color:var(--cor-critico);font-size:0.7812rem;margin-top:-10px;"></p>
+    <div class="modal__acoes">
+      <button class="botao botao--secundario" id="btnFecharTransferirSetor">Cancelar</button>
+      <button class="botao botao--primario" id="btnConfirmarTransferirSetor">Transferir setor</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal para chamar outro setor em paralelo -->
+<div class="overlay-modal oculto" id="modalAdicionarSetor">
+  <div class="modal">
+    <h3>Chamar outro setor</h3>
+    <p>O setor escolhido passa a atender esta mesma ocorrência em paralelo, com seu próprio operador — sem tirar o seu setor de cena.</p>
+    <div class="campo">
+      <label for="selectSetorAdicional">Setor a chamar</label>
+      <select id="selectSetorAdicional"></select>
+    </div>
+    <p class="oculto" id="avisoAdicionarSetor" style="color:var(--cor-critico);font-size:0.7812rem;margin-top:-10px;"></p>
+    <div class="modal__acoes">
+      <button class="botao botao--secundario" id="btnFecharAdicionarSetor">Cancelar</button>
+      <button class="botao botao--primario" id="btnConfirmarAdicionarSetor">Chamar setor</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal reutilizável para finalizar/cancelar a parte de UM setor adicional -->
+<div class="overlay-modal oculto" id="modalEncerrarSetorAdicional">
+  <div class="modal">
+    <h3 data-campo="tituloEncerrarSetor">Encerrar atendimento do setor</h3>
+    <p data-campo="descricaoEncerrarSetor"></p>
+    <div class="campo">
+      <label for="campoResolucaoSetorAdicional" data-campo="labelResolucaoSetor">Descreva o que foi resolvido</label>
+      <textarea id="campoResolucaoSetorAdicional" rows="3"></textarea>
+    </div>
+    <p class="oculto" id="avisoEncerrarSetorAdicional" style="color:var(--cor-critico);font-size:0.7812rem;margin-top:-10px;"></p>
+    <div class="modal__acoes">
+      <button class="botao botao--secundario" id="btnFecharEncerrarSetorAdicional">Voltar</button>
+      <button class="botao botao--perigo" id="btnConfirmarEncerrarSetorAdicional">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal com as informações médicas do cidadão -->
+<div class="overlay-modal oculto" id="modalDadosMedicos">
+  <div class="modal">
+    <h3>Informações médicas — <span id="nomeDadosMedicos"></span></h3>
+    <div class="lista-dados-medicos">
+      <div class="item-dado-medico">
+        <span>Tipo sanguíneo</span>
+        <strong id="dadoTipoSanguineo">—</strong>
+      </div>
+      <div class="item-dado-medico">
+        <span>Alergias</span>
+        <strong id="dadoAlergias">—</strong>
+      </div>
+      <div class="item-dado-medico">
+        <span>Alergia a medicamentos</span>
+        <strong id="dadoAlergiasMedicamentos">—</strong>
+      </div>
+      <div class="item-dado-medico">
+        <span>Doenças / condições</span>
+        <strong id="dadoDoencas">—</strong>
+      </div>
+    </div>
+    <p style="font-size:0.7188rem;color:var(--cor-texto-suave);margin-top:10px;">
+      Essas informações são as que o próprio cidadão cadastrou e podem estar incompletas.
+    </p>
+    <div class="modal__acoes">
+      <button class="botao botao--secundario" id="btnFecharDadosMedicos">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Visualização ampliada de imagem -->
+<div class="overlay-modal oculto" id="modalImagem">
+  <div style="max-width:90vw;max-height:90vh;">
+    <img id="imagemAmpliada" src="" alt="Imagem enviada pelo cidadão" style="max-width:90vw;max-height:85vh;border-radius:var(--raio-md);">
+    <button class="botao botao--secundario" id="btnFecharImagem" style="margin-top:12px;">Fechar</button>
+  </div>
+</div>
+
+<div class="overlay-modal oculto" id="modalSuspender">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="tituloSuspender">
+    <h3 id="tituloSuspender">Suspender usuário por trote</h3>
+    <p>
+      O usuário deixa de abrir chamados pelo app até a <strong>coordenação do seu setor</strong>
+      liberar — você não poderá reverter sozinho. Ele verá o motivo e os telefones 190, 192 e 193.
+    </p>
+    <div class="campo">
+      <label for="campoMotivoSuspensao">Motivo (obrigatório)</label>
+      <textarea id="campoMotivoSuspensao" rows="3"
+        placeholder="Ex.: chamado falso; ao ser questionado, confirmou que era brincadeira"></textarea>
+    </div>
+    <p class="oculto" id="avisoSuspender" role="alert" style="color:var(--cor-critico);font-size:0.7812rem;margin-top:-10px;"></p>
+    <div class="modal__acoes">
+      <button class="botao botao--secundario" id="btnFecharSuspender">Voltar</button>
+      <button class="botao botao--perigo" id="btnConfirmarSuspender">Suspender usuário</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/websocket.js"></script>
+<script src="../js/notificacoes.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/tour.js"></script>
+<script src="../js/ocorrencia.js"></script>
+</body>
+</html>

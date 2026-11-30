@@ -1,0 +1,3 @@
+/* historico.css — pequenos ajustes específicos da página de histórico */
+
+.tabela-ocorrencias tbody td:first-child{ font-weight:700; color:var(--cor-azul-escuro-2); }

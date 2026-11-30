@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="../js/tema.js"></script>
+<script src="../js/i18n.js"></script>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<title>SEA — Meu Perfil</title>
+<link rel="stylesheet" href="../css/global.css">
+<link rel="stylesheet" href="../css/perfil.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__logo">
+      <div class="sidebar__logo-mark">SEA</div>
+      <div class="sidebar__logo-text">
+        <strong>SEA</strong>
+        <span>Central de Atendimento</span>
+      </div>
+    </div>
+
+    <ul class="nav-menu">
+      <li class="oculto"><a href="dashboard.html" id="linkDashboardMenu"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</a></li>
+      <li><a href="ocorrencias.html"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Ocorrências</a></li>
+      <li><a href="atendimento.html"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-4-1L3 20l1-5.5A8.5 8.5 0 1 1 21 11.5Z"/></svg>Em atendimento</a></li>
+      <li><a href="historico.html"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Histórico</a></li>
+      <li class="oculto"><a href="logs.html" id="linkLogsMenu"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 10h16M4 15h10"/><circle cx="18" cy="17" r="3"/></svg>Logs</a></li>
+      <li class="oculto"><a href="coordenacao.html" id="linkCoordenacaoMenu"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 11l2 2 4-4"/></svg>Coordenação</a></li>
+      <li><a href="perfil.html" class="ativo"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-4 5-6 8-6s6.2 2 8 6"/></svg>Perfil</a></li>
+    </ul>
+
+    <div class="nav-menu__sair">
+      <a href="#" id="btnSair"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>Sair</a>
+    </div>
+  </aside>
+
+  <div class="conteudo">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="botao-menu-mobile" id="btnMenuMobile" aria-label="Abrir menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <span class="topbar__titulo">Meu perfil</span>
+      </div>
+      <div class="topbar__acoes">
+        <span class="status-online">Online</span>
+        <button class="btn-icone" id="btnNotificacoes" aria-label="Notificações">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+          <span class="badge-contador" id="badgeNotificacoes" style="display:none;">0</span>
+        </button>
+        <a class="topbar__operador" href="perfil.html">
+          <div class="avatar" id="avatarOperador">RA</div>
+          <div>
+            <div class="nome" id="nomeOperadorTopo">Operador</div>
+            <div class="cargo">Operador de Central</div>
+          </div>
+        </a>
+      </div>
+    </header>
+
+    <main class="pagina">
+
+      <div class="abas-perfil">
+        <button type="button" class="aba-perfil-botao ativa" id="tabPerfil">Perfil</button>
+        <button type="button" class="aba-perfil-botao" id="tabConfiguracoes">Configurações</button>
+      </div>
+
+      <div id="abaPerfil">
+      <div class="cartao-perfil card">
+        <div class="cartao-perfil__topo">
+          <div class="avatar avatar--grande" id="avatarGrande">RA</div>
+          <div>
+            <h2 id="nomeExibicao">—</h2>
+            <p id="cargoExibicao" style="color:var(--cor-texto-suave);margin:0;">—</p>
+          </div>
+        </div>
+
+        <form id="formPerfil" class="grade-perfil">
+          <div class="campo">
+            <label for="campoNome">Nome</label>
+            <input type="text" id="campoNome" required>
+          </div>
+          <div class="campo">
+            <label for="campoEmailPerfil">E-mail</label>
+            <input type="email" id="campoEmailPerfil" required>
+          </div>
+          <div class="campo">
+            <label for="campoMatricula">Matrícula</label>
+            <input type="text" id="campoMatricula" disabled>
+          </div>
+          <div class="campo">
+            <label for="campoCargo">Cargo</label>
+            <input type="text" id="campoCargo" disabled>
+          </div>
+          <div class="campo">
+            <label for="campoSetor">Setor</label>
+            <input type="text" id="campoSetor" disabled>
+          </div>
+
+          <div class="acoes-perfil">
+            <button type="button" class="botao botao--secundario" id="btnAlterarSenha">Alterar senha</button>
+            <button type="submit" class="botao botao--primario">Editar perfil</button>
+          </div>
+        </form>
+
+        <div class="separador-perfil"></div>
+
+        <button class="botao botao--perigo" id="btnSairPerfil">Sair</button>
+      </div>
+      </div>
+
+      <div id="abaConfiguracoes" class="oculto">
+      <div class="cartao-perfil card">
+
+        <div class="secao-config">
+          <h3>Aparência</h3>
+          <div class="linha-config">
+            <div class="linha-config__texto">
+              <strong>Tema</strong>
+              <p>Escolha entre o tema claro ou escuro para o painel.</p>
+            </div>
+            <select id="configTema">
+              <option value="claro">Claro</option>
+              <option value="escuro">Escuro</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="separador-perfil"></div>
+
+        <div class="secao-config">
+          <h3>Acessibilidade</h3>
+          <div class="linha-config">
+            <div class="linha-config__texto">
+              <strong>Tamanho da fonte</strong>
+              <p>Aumenta ou diminui o texto em todo o painel.</p>
+            </div>
+            <div class="controle-fonte">
+              <button type="button" class="controle-fonte__botao" id="btnDiminuirFonte"
+                aria-label="Diminuir tamanho da fonte" title="Diminuir fonte">A−</button>
+              <select id="configFonte" aria-label="Tamanho da fonte">
+                <option value="pequena">Pequena</option>
+                <option value="normal">Normal</option>
+                <option value="grande">Grande</option>
+                <option value="muito-grande">Muito grande</option>
+              </select>
+              <button type="button" class="controle-fonte__botao" id="btnAumentarFonte"
+                aria-label="Aumentar tamanho da fonte" title="Aumentar fonte">A+</button>
+            </div>
+          </div>
+          <div class="linha-config">
+            <div class="linha-config__texto">
+              <strong>Alto contraste</strong>
+              <p>Aumenta o contraste dos textos para facilitar a leitura.</p>
+            </div>
+            <label class="interruptor">
+              <input type="checkbox" id="configContraste">
+              <span></span>
+            </label>
+          </div>
+          <div class="linha-config">
+            <div class="linha-config__texto">
+              <strong>Reduzir movimento</strong>
+              <p>Desativa animações e transições da interface.</p>
+            </div>
+            <label class="interruptor">
+              <input type="checkbox" id="configReduzirMovimento">
+              <span></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="separador-perfil"></div>
+
+        <div class="secao-config">
+          <h3>Notificações</h3>
+          <div class="linha-config">
+            <div class="linha-config__texto">
+              <strong>Alertas e avisos</strong>
+              <p>Ativa ou desativa os toasts e o alerta de ocorrência crítica. O sino de notificações continua funcionando normalmente.</p>
+            </div>
+            <label class="interruptor">
+              <input type="checkbox" id="configNotificacoes">
+              <span></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="separador-perfil"></div>
+
+        <div class="secao-config">
+          <h3>Idioma</h3>
+          <div class="linha-config">
+            <div class="linha-config__texto">
+              <strong>Idioma do aplicativo</strong>
+              <p>Altera o idioma de todo o painel.</p>
+            </div>
+            <select id="configIdioma">
+              <option value="pt-BR">Português (Brasil)</option>
+              <option value="en-US">English</option>
+              <option value="es-ES">Español (em breve)</option>
+            </select>
+          </div>
+          <div class="linha-config">
+            <div class="linha-config__texto">
+              <strong>Idioma das mensagens</strong>
+              <p>Idioma em que você conversa no chat. As mensagens de quem usa outro idioma chegam traduzidas automaticamente, com o texto original disponível.</p>
+            </div>
+            <select id="configIdiomaChat" aria-label="Idioma das mensagens">
+              <option value="pt-BR">Português (Brasil)</option>
+              <option value="en-US">English</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="separador-perfil"></div>
+
+        <div class="secao-config">
+          <h3>Ajuda e feedback</h3>
+          <div class="linha-config">
+            <div class="linha-config__texto">
+              <strong>Encontrou um problema ou tem uma sugestão?</strong>
+              <p>Abre um e-mail pronto para a equipe do SEA, com os dados da sua conta preenchidos.</p>
+            </div>
+            <button type="button" class="botao botao--secundario" id="btnEnviarFeedback">Enviar feedback</button>
+          </div>
+        </div>
+
+        <div class="separador-perfil"></div>
+
+        <div class="secao-config">
+          <h3>Sobre</h3>
+          <div class="linha-config">
+            <div class="linha-config__texto">
+              <strong>SEA — Sistema de Emergência Acessível</strong>
+              <p>Versão do aplicativo</p>
+            </div>
+            <span id="versaoApp" style="color:var(--cor-texto-suave);font-size:0.8125rem;font-weight:600;">—</span>
+          </div>
+        </div>
+
+      </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- Modal de confirmação de logout -->
+<div class="overlay-modal oculto" id="modalLogout">
+  <div class="modal">
+    <h3>Encerrar sessão</h3>
+    <p>Tem certeza que deseja sair do painel SEA?</p>
+    <div class="modal__acoes">
+      <button class="botao botao--secundario" id="btnCancelarLogout">Cancelar</button>
+      <button class="botao botao--perigo" id="btnConfirmarLogout">Sair</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/websocket.js"></script>
+<script src="../js/notificacoes.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/tour.js"></script>
+<script src="../js/perfil.js"></script>
+</body>
+</html>

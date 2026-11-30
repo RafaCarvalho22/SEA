@@ -1,0 +1,448 @@
+/* ocorrencia.css — tela de atendimento: informações, localização, chat */
+
+.cabecalho-ocorrencia{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-bottom:20px;
+}
+
+.cabecalho-ocorrencia__numero{
+  font-size:0.7812rem;
+  font-weight:700;
+  color:var(--cor-azul-primario);
+  letter-spacing:.2px;
+}
+
+.cabecalho-ocorrencia__badges{
+  display:flex;
+  gap:8px;
+}
+
+.cabecalho-ocorrencia__acoes{
+  margin-left:auto;
+  display:flex;
+  gap:10px;
+}
+
+.grade-atendimento{
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+  gap:20px;
+  align-items:start;
+}
+
+.coluna-info{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.corpo-cartao{ padding:18px 20px; }
+
+.linha-info{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:8px 0;
+  font-size:0.8438rem;
+  border-bottom:1px dashed var(--cor-cinza-claro);
+}
+.linha-info:last-of-type{ border-bottom:none; }
+.linha-info span{ color:var(--cor-texto-suave); }
+
+.descricao-ocorrencia{
+  margin-top:12px;
+  font-size:0.8438rem;
+  color:var(--cor-texto);
+  background:var(--cor-branco-gelo);
+  border-radius:var(--raio-sm);
+  padding:12px 14px;
+}
+
+.mapa-localizacao{
+  margin-top:14px;
+  height:220px;
+  border-radius:var(--raio-md);
+  overflow:hidden;
+  border:1px solid var(--cor-cinza-claro);
+}
+/* O Leaflet monta seus próprios elementos internos (.leaflet-container
+   etc.) dentro de #mapaLocalizacao — ele precisa herdar 100% de
+   altura/largura do container acima pra preencher o cartão. */
+.mapa-localizacao .leaflet-container{
+  height:100%;
+  width:100%;
+  font-family:inherit;
+}
+
+.grade-imagens{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.grade-imagens img{
+  width:88px;height:88px;
+  object-fit:cover;
+  border-radius:var(--raio-sm);
+  border:1px solid var(--cor-cinza-claro);
+  cursor:pointer;
+}
+
+.sem-imagens{
+  font-size:0.8125rem;
+  color:var(--cor-texto-suave);
+}
+
+.coluna-chat{ position:sticky; top:20px; }
+
+.painel-chat{
+  display:flex;
+  flex-direction:column;
+  height:calc(100vh - 130px);
+  min-height:480px;
+}
+
+.chat-cabecalho{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:16px 20px;
+  border-bottom:1px solid var(--cor-cinza-claro);
+}
+
+.chat-status{
+  font-size:0.75rem;
+  color:var(--cor-baixa);
+  display:flex;align-items:center;gap:5px;
+}
+.chat-status::before{ content:''; width:6px;height:6px;border-radius:50%;background:var(--cor-baixa); }
+
+.chat-mensagens{
+  flex:1;
+  overflow-y:auto;
+  padding:18px 20px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  background:var(--cor-branco-gelo);
+}
+
+.mensagem{
+  max-width:75%;
+  padding:10px 14px;
+  border-radius:var(--raio-md);
+  font-size:0.8438rem;
+  line-height:1.45;
+}
+
+.mensagem--cidadao{
+  align-self:flex-start;
+  background:var(--cor-branco);
+  border:1px solid var(--cor-cinza-claro);
+  border-bottom-left-radius:4px;
+}
+
+.mensagem--operador{
+  align-self:flex-end;
+  background:var(--cor-azul-primario);
+  color:#fff;
+  border-bottom-right-radius:4px;
+}
+
+.mensagem-linha{
+  display:flex;
+  align-items:flex-end;
+  gap:8px;
+  align-self:flex-start;
+  max-width:85%;
+}
+.mensagem-linha .mensagem--cidadao{
+  max-width:none;
+}
+
+.mensagem-avatar{
+  flex:0 0 28px;
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  overflow:hidden;
+  background:var(--cor-azul-primario);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:0.6875rem;
+  font-weight:600;
+}
+.mensagem-avatar img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.mensagem__meta{
+  display:flex;
+  gap:6px;
+  align-items:center;
+  margin-top:5px;
+  font-size:0.6562rem;
+  opacity:.75;
+}
+
+.mensagem__autor{
+  font-size:0.7188rem;
+  font-weight:700;
+  margin-bottom:3px;
+}
+
+.mensagem--colega{
+  background:var(--cor-azul-primario);
+  filter:brightness(0.92);
+}
+
+/* Aviso do sistema no meio da conversa (setor adicionado, operador
+   assumiu, setor finalizou) — não pertence a nenhum dos lados, então
+   fica centralizado e discreto, sem balão. */
+.mensagem-sistema{
+  align-self:center;
+  max-width:85%;
+  margin:8px auto;
+  padding:7px 14px;
+  border-radius:20px;
+  background:var(--cor-cinza-claro);
+  color:var(--cor-cinza-escuro, #555);
+  font-size:0.75rem;
+  text-align:center;
+  line-height:1.4;
+}
+
+.chat-form{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:14px 16px;
+  border-top:1px solid var(--cor-cinza-claro);
+  background:var(--cor-branco);
+}
+
+.chat-icone-acao{
+  border:none;
+  background:transparent;
+  color:var(--cor-texto-suave);
+  padding:6px;
+  border-radius:var(--raio-sm);
+}
+.chat-icone-acao:hover{ background:var(--cor-fundo); }
+
+.chat-form input{
+  flex:1;
+  border:1px solid var(--cor-cinza-claro);
+  background:var(--cor-branco-gelo);
+  border-radius:999px;
+  padding:10px 16px;
+  font-size:0.8438rem;
+  font-family:inherit;
+}
+.chat-form input:focus{ outline:none; border-color:var(--cor-azul-primario); background:var(--cor-branco); }
+
+.chat-form .botao{ border-radius:999px; padding:10px 20px; }
+
+.chat-mensagens.somente-consulta::after{
+  content:'Ocorrência finalizada — chat disponível apenas para consulta.';
+  display:block;
+  text-align:center;
+  font-size:0.75rem;
+  color:var(--cor-texto-suave);
+  margin-top:6px;
+}
+
+@media (max-width: 1100px){
+  .grade-atendimento{ grid-template-columns:1fr; }
+  .coluna-chat{ position:static; }
+  .painel-chat{ height:560px; }
+}
+
+/* ---------- Setores envolvidos (atendimento em paralelo) ---------- */
+
+.lista-setores{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.item-setor{
+  border:1px solid var(--cor-cinza-claro);
+  border-radius:var(--raio-sm);
+  padding:10px 12px;
+}
+
+.item-setor__topo{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.item-setor__nome{
+  font-size:0.8125rem;
+  font-weight:700;
+}
+
+.item-setor__nome .tag-principal{
+  font-size:0.6562rem;
+  font-weight:700;
+  color:var(--cor-azul-primario);
+  background:var(--cor-azul-claro);
+  border-radius:999px;
+  padding:2px 8px;
+  margin-left:6px;
+  text-transform:uppercase;
+  letter-spacing:.03em;
+}
+
+.item-setor__operador{
+  font-size:0.7812rem;
+  color:var(--cor-texto-suave);
+  margin-top:4px;
+}
+
+.item-setor__resolucao{
+  font-size:0.7812rem;
+  color:var(--cor-texto-suave);
+  margin-top:6px;
+  padding-top:6px;
+  border-top:1px dashed var(--cor-cinza-claro);
+}
+
+.item-setor__acoes{
+  display:flex;
+  gap:8px;
+  margin-top:8px;
+}
+
+.item-setor__acoes .botao{
+  padding:6px 12px;
+  font-size:0.75rem;
+}
+
+/* ---------- Emoji picker ---------- */
+
+.emoji-picker{
+  position:absolute;
+  bottom:52px;
+  left:0;
+  background:var(--cor-branco);
+  border:1px solid var(--cor-cinza-claro);
+  border-radius:var(--raio-md, var(--raio-sm));
+  box-shadow:var(--sombra-media, var(--sombra-suave));
+  padding:8px;
+  display:grid;
+  grid-template-columns:repeat(6, 1fr);
+  gap:2px;
+  z-index:20;
+}
+
+.emoji-picker button{
+  background:none;
+  border:none;
+  font-size:1.1875rem;
+  line-height:1;
+  padding:6px;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+.emoji-picker button:hover{
+  background:var(--cor-branco-gelo);
+}
+
+/* ---------- Imagem anexada numa mensagem do chat ---------- */
+
+.mensagem__imagem{
+  display:block;
+  max-width:220px;
+  max-height:220px;
+  border-radius:10px;
+  cursor:pointer;
+  margin-bottom:4px;
+}
+
+/* ---------- Nome do cidadão clicável (abre dados médicos) ---------- */
+
+.nome-clicavel{
+  background:none;
+  border:none;
+  padding:0;
+  font:inherit;
+  font-weight:700;
+  color:var(--cor-azul-primario);
+  cursor:pointer;
+  text-decoration:underline;
+  text-decoration-color:transparent;
+  transition:text-decoration-color .12s ease;
+}
+
+.nome-clicavel:hover{
+  text-decoration-color:currentColor;
+}
+
+.chat-cabecalho .nome-clicavel{
+  color:var(--cor-texto);
+  font-size:0.875rem;
+}
+
+/* ---------- Dados médicos do cidadão ---------- */
+
+.lista-dados-medicos{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-top:6px;
+}
+
+.item-dado-medico{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:9px 12px;
+  border:1px solid var(--cor-cinza-claro);
+  border-radius:var(--raio-sm);
+  background:var(--cor-branco-gelo);
+}
+
+.item-dado-medico span{
+  font-size:0.7812rem;
+  color:var(--cor-texto-suave);
+}
+
+.item-dado-medico strong{
+  font-size:0.8125rem;
+  text-align:right;
+  max-width:60%;
+}
+
+/* Selo de mensagem traduzida automaticamente e o texto original. */
+.mensagem__traducao{ margin-top:4px; }
+.mensagem__traducao-botao{
+  border:none;
+  background:none;
+  padding:0;
+  cursor:pointer;
+  font-size:0.6875rem;
+  opacity:.85;
+  color:inherit;
+  text-decoration:underline;
+}
+.mensagem__original{
+  margin-top:4px;
+  padding:6px 8px;
+  border-radius:var(--raio-sm, 6px);
+  background:rgba(0,0,0,.08);
+  font-size:0.75rem;
+  font-style:italic;
+  opacity:.9;
+}

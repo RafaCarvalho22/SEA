@@ -1,0 +1,11 @@
+**/.env
+**/.env.*
+!**/.env.example
+**/node_modules/
+**/uploads/
+SEA-OPERADOR/backend/public/app/
+*.apk
+*.jks
+**/key.properties
+sea_app/build/
+sea_app/.dart_tool/

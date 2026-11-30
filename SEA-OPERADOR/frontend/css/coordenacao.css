@@ -1,0 +1,121 @@
+/* =========================================================
+   coordenacao.css — tela de Coordenação de setor.
+   Tamanhos em rem para obedecer à preferência de fonte.
+   ========================================================= */
+
+.abas-coordenacao{
+  display:flex;
+  gap:6px;
+  margin-bottom:14px;
+  border-bottom:1px solid var(--cor-cinza-claro);
+}
+.aba-coordenacao{
+  border:none;
+  background:none;
+  padding:10px 16px;
+  font-size:0.875rem;
+  font-weight:600;
+  color:var(--cor-texto-suave);
+  border-bottom:3px solid transparent;
+  cursor:pointer;
+}
+.aba-coordenacao.ativa{
+  color:var(--cor-azul-primario);
+  border-bottom-color:var(--cor-azul-primario);
+}
+
+.coordenacao-cabecalho{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.form-coordenacao{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+  gap:12px 16px;
+  padding:16px;
+  border-bottom:1px solid var(--cor-cinza-claro);
+  background:var(--cor-fundo);
+}
+.form-coordenacao small{ color:var(--cor-texto-suave); font-size:0.75rem; }
+.form-coordenacao__acoes{
+  grid-column:1 / -1;
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+}
+
+.erro-formulario{
+  grid-column:1 / -1;
+  color:var(--cor-critico);
+  font-size:0.8125rem;
+  margin:0;
+}
+
+.seletor-setor{
+  padding:6px 8px;
+  border:1px solid var(--cor-cinza-claro);
+  border-radius:var(--raio-sm);
+  background:var(--cor-branco);
+  color:var(--cor-texto);
+  font-size:0.8125rem;
+}
+
+.acoes-usuario{ white-space:nowrap; }
+.acoes-usuario .botao{ padding:6px 12px; }
+.btn-remover-operador,
+.btn-remover-usuario{ color:var(--cor-critico); }
+
+/* Etiquetas: sempre com texto — a cor é só reforço. */
+.etiqueta-papel,
+.etiqueta-situacao{
+  display:inline-block;
+  padding:3px 10px;
+  border-radius:20px;
+  font-size:0.75rem;
+  font-weight:600;
+}
+.etiqueta-papel--operador{ background:rgba(120,130,145,.16); color:var(--cor-texto-suave); }
+.etiqueta-papel--coordenador{ background:rgba(46,108,168,.16); color:var(--cor-azul-primario); }
+.etiqueta-situacao--ativo{ background:rgba(46,125,50,.16); color:#2e7d32; }
+.etiqueta-situacao--suspenso{ background:rgba(198,40,40,.16); color:var(--cor-critico); }
+
+.motivo-suspensao{
+  display:block;
+  margin-top:4px;
+  max-width:260px;
+  font-size:0.75rem;
+  color:var(--cor-texto-suave);
+}
+
+.modal textarea{ width:100%; }
+
+[data-tema='escuro'] .etiqueta-situacao--ativo{ color:#7fc784; }
+
+/* Modal "Motivo da suspensão" */
+.texto-motivo{
+  background:var(--cor-fundo);
+  border-left:3px solid var(--cor-critico);
+  border-radius:var(--raio-sm);
+  padding:10px 12px;
+  margin:0 0 16px 0;
+  color:var(--cor-texto);
+  font-size:0.875rem;
+  white-space:pre-wrap;
+}
+
+.detalhes-suspensao{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:6px 14px;
+  margin:0 0 20px 0;
+  font-size:0.8125rem;
+}
+.detalhes-suspensao dt{ color:var(--cor-texto-suave); font-weight:600; }
+.detalhes-suspensao dd{ margin:0; }
+.detalhes-suspensao a{ color:var(--cor-azul-primario); font-weight:600; }
+
+.sem-ocorrencia{ color:var(--cor-texto-suave); }

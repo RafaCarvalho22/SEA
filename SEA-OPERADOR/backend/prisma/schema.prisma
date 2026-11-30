@@ -1,0 +1,280 @@
+// =========================================================
+// schema.prisma
+// Modelo de dados do SEA — compatível com o modelo conceitual descrito
+// (Cidadao/Operador/Ocorrencia/Mensagem/Notificacao), usado pelo painel web
+// do operador e pelo app mobile do cidadão.
+// =========================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// Operador da central de atendimento (usuário que faz login no painel web).
+model Operador {
+  id        Int      @id @default(autoincrement())
+  nome      String
+  email     String   @unique
+  senhaHash String
+  matricula String   @unique
+  cargo     String   @default("Operador de Central")
+  status    String   @default("Online")
+  /// Idioma em que este operador quer LER e ESCREVER no chat. As
+  /// mensagens trocadas com quem usa outro idioma são traduzidas
+  /// automaticamente (ver src/lib/traducao.js).
+  idiomaChat String  @default("pt-BR")
+  /// Setor do operador — usa os mesmos valores de Ocorrencia.tipo.
+  /// Quando nulo, o operador enxerga ocorrências de todos os setores
+  /// (compatibilidade com contas antigas que ainda não têm setor definido).
+  setor     String?
+  /// Papel no painel: "operador" (padrão) ou "coordenador". O
+  /// coordenador de setor gerencia os operadores do próprio setor e as
+  /// contas de usuários do app (ver coordenacao.controller.js).
+  papel     String   @default("operador")
+  /// Remoção lógica: a conta deixa de entrar no painel, mas o registro
+  /// fica, porque ocorrências, mensagens e logs apontam para ele —
+  /// apagar de verdade perderia o histórico de quem atendeu cada chamado.
+  removidoEm DateTime?
+  criadoEm  DateTime @default(now())
+
+  ocorrencias  Ocorrencia[]
+  notificacoes Notificacao[]
+  setoresAdicionaisAtendidos SetorAdicional[]
+  mensagens    Mensagem[]
+  logs         LogAtividade[]
+  suspensoesAplicadas Cidadao[] @relation("SuspensoesAplicadas")
+
+  @@map("operadores")
+}
+
+/// Cidadão que registra a ocorrência pelo aplicativo mobile.
+model Cidadao {
+  id       Int     @id @default(autoincrement())
+  nome     String
+  telefone String?
+
+  /// Credenciais de acesso ao app mobile (SEA-APP). Ficam opcionais no
+  /// modelo porque, historicamente, o cidadão também podia ser criado
+  /// sem conta (ver rota legada POST /api/ocorrencias) — mas todo
+  /// cidadão que se cadastra pelo app preenche os quatro campos.
+  email          String?   @unique
+  senhaHash      String?
+  cpf            String?   @unique
+  dataNascimento DateTime?
+  fotoUrl        String?
+  criadoEm       DateTime  @default(now())
+  /// Idioma do cidadão no chat — mesma função do campo em Operador.
+  idiomaChat     String    @default("pt-BR")
+
+  /// Suspensão aplicada por um coordenador (ex.: trotes repetidos). A
+  /// conta suspensa não entra no app até ser liberada.
+  suspenso        Boolean   @default(false)
+  suspensoEm      DateTime?
+  motivoSuspensao String?
+  /// Quem aplicou a suspensão e de qual setor ele era na ocasião. A
+  /// liberação fica restrita aos coordenadores DESSE setor: o operador
+  /// que flagrou o trote pode suspender, mas quem revisa a decisão é a
+  /// coordenação dele (ver coordenacao.controller.js -> liberarUsuario).
+  suspensoPorId   Int?
+  suspensoPor     Operador? @relation("SuspensoesAplicadas", fields: [suspensoPorId], references: [id])
+  suspensoSetor   String?
+  /// Ocorrência que motivou a suspensão (quando partiu do chat), para a
+  /// coordenação abrir o caso e ver a conversa antes de decidir.
+  suspensoOcorrenciaId Int?
+  suspensoOcorrencia   Ocorrencia? @relation("SuspensoesPorOcorrencia", fields: [suspensoOcorrenciaId], references: [numero])
+  recuperacoesSenha    RecuperacaoSenha[]
+  /// Remoção lógica, pelo mesmo motivo do Operador: as ocorrências
+  /// registradas por esta pessoa precisam continuar no histórico.
+  removidoEm      DateTime?
+
+  /// Informações médicas relevantes para o atendimento — preenchidas
+  /// pelo cidadão no cadastro/perfil do app, e mostradas ao operador
+  /// ao clicar no nome dele na tela de atendimento.
+  tipoSanguineo        String?
+  alergias             String?
+  alergiasMedicamentos String?
+  doencas              String?
+
+  ocorrencias  Ocorrencia[]
+  notificacoes Notificacao[]
+
+  @@map("cidadaos")
+}
+
+/// Uma ocorrência de emergência registrada pelo cidadão.
+/// O código exibido no painel (ex.: "OC-0001") é derivado de `numero`
+/// pela função utilitária em src/utils/codigoOcorrencia.js.
+model Ocorrencia {
+  numero       Int       @id @default(autoincrement())
+  tipo         String // Polícia | SAMU | Bombeiros | ... (setor principal/de origem)
+  prioridade   String // Baixa | Média | Alta | Crítica
+  status       String    @default("Aguardando") // Aguardando | Em atendimento | Finalizada | Cancelada
+  descricao    String
+  /// Categoria específica escolhida pelo cidadão dentro do tipo (ex.:
+  /// "Furto" dentro de "Polícia") — informativa, o setor responsável
+  /// continua sendo definido por `tipo`.
+  categoriaChamado String?
+  endereco     String
+  latitude     Float
+  longitude    Float
+  imagens      String[]  @default([])
+  criadoEm     DateTime  @default(now())
+  finalizadoEm DateTime?
+  /// O que foi resolvido, preenchido pelo operador do setor principal ao
+  /// finalizar ou cancelar.
+  resolucao    String?
+
+  cidadaoId Int
+  cidadao   Cidadao @relation(fields: [cidadaoId], references: [id])
+
+  operadorId Int?
+  operador   Operador? @relation(fields: [operadorId], references: [id])
+
+  mensagens        Mensagem[]
+  notificacoes     Notificacao[]
+  /// Outros setores chamados para atender esta mesma ocorrência em
+  /// paralelo, sem precisar transferi-la do setor principal.
+  setoresAdicionais SetorAdicional[]
+  logs              LogAtividade[]
+  suspensoesOriginadas Cidadao[] @relation("SuspensoesPorOcorrencia")
+
+  @@map("ocorrencias")
+}
+
+/// Um setor extra chamado para atender uma ocorrência que já pertence a
+/// outro setor (principal). Permite que, por exemplo, SAMU e Bombeiros
+/// atendam a mesma ocorrência ao mesmo tempo, cada um com seu próprio
+/// operador, status e resolução — sem que a ocorrência precise ser
+/// transferida de um setor para o outro.
+model SetorAdicional {
+  id           Int       @id @default(autoincrement())
+  ocorrenciaId Int
+  ocorrencia   Ocorrencia @relation(fields: [ocorrenciaId], references: [numero], onDelete: Cascade)
+  setor        String
+  status       String    @default("Aguardando") // Aguardando | Em atendimento | Finalizada | Cancelada
+  operadorId   Int?
+  operador     Operador? @relation(fields: [operadorId], references: [id])
+  criadoEm     DateTime  @default(now())
+  finalizadoEm DateTime?
+  /// O que foi resolvido por esse setor, preenchido ao finalizar/cancelar.
+  resolucao    String?
+
+  @@unique([ocorrenciaId, setor])
+  @@map("setores_adicionais")
+}
+
+/// Mensagem trocada no chat de uma ocorrência.
+model Mensagem {
+  id           Int      @id @default(autoincrement())
+  autor        String // "cidadao" | "operador" | "sistema"
+  /// Texto como foi escrito, no idioma de quem enviou. É sempre este
+  /// que fica guardado como original — a tradução é um acréscimo, nunca
+  /// uma substituição: num atendimento de emergência, o que a pessoa
+  /// realmente disse precisa continuar recuperável.
+  texto        String
+  /// Idioma em que a mensagem foi escrita (ex.: "pt-BR").
+  idiomaOriginal String?
+  /// Traduções já calculadas, no formato { "en-US": "texto..." }.
+  /// Guardadas para não repetir a chamada ao tradutor a cada leitura.
+  traducoes    Json?
+  /// Caminho público da imagem anexada (ex.: "/uploads/chat/xxx.jpg"),
+  /// ou nulo quando a mensagem é só texto.
+  imagemUrl    String?
+  horario      DateTime @default(now())
+  lida         Boolean  @default(false)
+
+  ocorrenciaId Int
+  ocorrencia   Ocorrencia @relation(fields: [ocorrenciaId], references: [numero], onDelete: Cascade)
+
+  /// Qual operador enviou (quando autor = "operador"). Como uma ocorrência
+  /// pode ter mais de um setor/operador envolvido ao mesmo tempo, isso é
+  /// o que permite o chat mostrar o nome de quem mandou cada mensagem,
+  /// como num chat em grupo — sem isso, todo mundo aparecia só como
+  /// "operador", sem dar pra saber qual colega respondeu o quê.
+  operadorId Int?
+  operador   Operador? @relation(fields: [operadorId], references: [id])
+
+  @@map("mensagens")
+}
+
+/// Notificação exibida no sino do painel do operador.
+model Notificacao {
+  id       Int      @id @default(autoincrement())
+  tipo     String // nova_ocorrencia | nova_mensagem | ocorrencia_atribuida | ocorrencia_finalizada
+  titulo   String
+  texto    String
+  criadoEm DateTime @default(now())
+  lida     Boolean  @default(false)
+
+  ocorrenciaId Int?
+  ocorrencia   Ocorrencia? @relation(fields: [ocorrenciaId], references: [numero], onDelete: Cascade)
+
+  /// Quando nulo (e cidadaoId também nulo), a notificação é visível para
+  /// qualquer operador da central — a menos que `setor` esteja
+  /// preenchido, caso em que só aparece para operadores desse setor
+  /// (operadores sem setor definido continuam vendo tudo).
+  operadorId Int?
+  operador   Operador? @relation(fields: [operadorId], references: [id])
+
+  /// Restringe uma notificação "de setor" (sem operadorId específico) a
+  /// quem está naquele setor — ex.: "nova ocorrência" só deve aparecer
+  /// para o setor responsável por ela, não pra central inteira.
+  setor String?
+
+  /// Preenchido quando a notificação é destinada ao APP do cidadão (ex.:
+  /// "um operador assumiu seu chamado"), em vez do painel do operador.
+  cidadaoId Int?
+  cidadao   Cidadao? @relation(fields: [cidadaoId], references: [id])
+
+  @@map("notificacoes")
+}
+
+/// Registro de auditoria das ações feitas no painel do operador
+/// (login, assumir/finalizar/cancelar, transferências, setores
+/// chamados). Serve para saber quem fez o quê e quando numa ocorrência
+/// — em atendimento de emergência isso costuma ser exigência legal, e
+/// também ajuda a reconstruir o que aconteceu quando algo dá errado.
+model LogAtividade {
+  id        Int      @id @default(autoincrement())
+  /// Ação executada (ver ACOES em src/lib/registrarLog.js) — ex.:
+  /// "login", "assumir", "finalizar", "transferir", "setor_adicionado".
+  acao      String
+  /// Frase pronta para exibição no painel, já com nomes/códigos.
+  descricao String
+  /// Setor do operador no momento da ação (pode mudar depois).
+  setor     String?
+  criadoEm  DateTime @default(now())
+
+  operadorId Int?
+  operador   Operador? @relation(fields: [operadorId], references: [id])
+
+  ocorrenciaId Int?
+  ocorrencia   Ocorrencia? @relation(fields: [ocorrenciaId], references: [numero], onDelete: Cascade)
+
+  @@map("logs_atividade")
+  @@index([criadoEm])
+  @@index([ocorrenciaId])
+}
+
+/// Código de recuperação de senha do app (6 dígitos, enviado por
+/// e-mail). Guardamos só o hash: um vazamento desta tabela não pode
+/// permitir que alguém troque a senha de ninguém.
+model RecuperacaoSenha {
+  id         Int       @id @default(autoincrement())
+  cidadaoId  Int
+  cidadao    Cidadao   @relation(fields: [cidadaoId], references: [id], onDelete: Cascade)
+  codigoHash String
+  expiraEm   DateTime
+  usadoEm    DateTime?
+  /// Tentativas erradas; passando do limite, o código é descartado —
+  /// senão daria para adivinhar 6 dígitos por força bruta.
+  tentativas Int       @default(0)
+  criadoEm   DateTime  @default(now())
+
+  @@map("recuperacoes_senha")
+  @@index([cidadaoId])
+}

@@ -1,0 +1,114 @@
+/* login.css — tela de autenticação do operador */
+
+.tela-login{
+  min-height:100vh;
+  display:flex;
+}
+
+.login-lateral{
+  flex:1.1;
+  background:linear-gradient(160deg, var(--cor-azul-escuro-2), var(--cor-azul-escuro) 55%, var(--cor-azul-primario));
+  color:#fff;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:56px;
+}
+
+.login-lateral__marca{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.login-lateral__marca .marca-mark{
+  width:52px;height:52px;
+  border-radius:var(--raio-md);
+  background:rgba(255,255,255,0.14);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;
+  font-size:1.25rem;
+}
+
+.login-lateral__marca strong{ display:block; font-size:1.1875rem; }
+.login-lateral__marca span{ display:block; font-size:0.7812rem; color:#BFD6E8; }
+
+.login-lateral__mensagem h1{
+  color:#fff;
+  font-size:1.875rem;
+  line-height:1.25;
+  max-width:420px;
+}
+
+.login-lateral__mensagem p{
+  color:#CBDFEE;
+  font-size:0.9062rem;
+  max-width:400px;
+}
+
+.login-lateral__rodape{
+  font-size:0.7812rem;
+  color:#9FC1DA;
+  border-top:1px solid rgba(255,255,255,0.15);
+  padding-top:16px;
+}
+
+.login-conteudo{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--cor-branco-gelo);
+  padding:32px;
+}
+
+.login-form-wrap{
+  width:100%;
+  max-width:380px;
+}
+
+.login-form-wrap h2{ font-size:1.3125rem; }
+.login-form-wrap .subtitulo{ color:var(--cor-texto-suave); font-size:0.8438rem; margin-bottom:26px; }
+
+.login-linha-extra{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:-6px 0 20px 0;
+  font-size:0.8125rem;
+}
+
+.login-linha-extra a{ color:var(--cor-azul-primario); font-weight:600; }
+.login-linha-extra a:hover{ text-decoration:underline; }
+
+.login-form-wrap .botao{ width:100%; justify-content:center; padding:12px; font-size:0.875rem; }
+
+.login-erro{
+  background:var(--cor-critico-fundo);
+  color:var(--cor-critico);
+  border-radius:var(--raio-sm);
+  padding:10px 12px;
+  font-size:0.8125rem;
+  margin-bottom:16px;
+  display:none;
+}
+
+.login-erro.visivel{ display:block; }
+
+.central-info{
+  margin-top:26px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:0.7812rem;
+  color:var(--cor-texto-suave);
+  background:var(--cor-azul-claro);
+  border-radius:var(--raio-sm);
+  padding:10px 12px;
+}
+
+@media (max-width: 880px){
+  .tela-login{ flex-direction:column; }
+  .login-lateral{ padding:36px; }
+  .login-lateral__mensagem h1{ font-size:1.375rem; }
+}

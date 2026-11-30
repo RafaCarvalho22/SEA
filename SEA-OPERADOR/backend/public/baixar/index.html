@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Baixar o SEA — Sistema de Emergência Acessível</title>
+  <meta name="description" content="Baixe o SEA, um jeito rápido e acessível de pedir ajuda em uma emergência, ou use direto pelo navegador.">
+  <meta property="og:title" content="SEA — Sistema de Emergência Acessível">
+  <meta property="og:description" content="Um jeito rápido e acessível de pedir ajuda em uma emergência.">
+  <style>
+    :root {
+      --teal: #1E4E4C;
+      --teal-claro: #2E6B68;
+      --fundo: #F4F6F6;
+      --cartao: #FFFFFF;
+      --texto: #1A2B2A;
+      --suave: #5B6B6A;
+      --borda: #D9E1E0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --fundo: #101716;
+        --cartao: #18211F;
+        --texto: #E8EEED;
+        --suave: #A3B3B1;
+        --borda: #2A3634;
+        --teal-claro: #7CC1BC;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--fundo);
+      color: var(--texto);
+      line-height: 1.5;
+    }
+    main { max-width: 480px; margin: 0 auto; padding: 32px 20px 48px; }
+    .logo {
+      width: 96px; height: 96px; border-radius: 50%;
+      background: var(--teal); color: #fff;
+      display: grid; place-items: center;
+      font-size: 30px; font-weight: 800; letter-spacing: 1px;
+      margin: 0 auto 16px;
+    }
+    h1 { text-align: center; font-size: 1.5rem; margin: 0 0 4px; }
+    .subtitulo { text-align: center; color: var(--suave); margin: 0 0 28px; }
+    .cartao {
+      background: var(--cartao); border: 1px solid var(--borda);
+      border-radius: 16px; padding: 20px; margin-bottom: 16px;
+    }
+    .cartao h2 { font-size: 1.1rem; margin: 0 0 6px; }
+    .cartao p { margin: 0 0 14px; color: var(--suave); }
+    .botao {
+      display: block; text-align: center; text-decoration: none;
+      padding: 14px 16px; border-radius: 12px; font-weight: 700; font-size: 1rem;
+    }
+    .principal { background: var(--teal); color: #fff; }
+    .secundario { border: 2px solid var(--teal-claro); color: var(--teal-claro); }
+    .destaque { outline: 3px solid var(--teal-claro); outline-offset: 2px; }
+    details { margin-top: 12px; color: var(--suave); }
+    summary { cursor: pointer; font-weight: 600; color: var(--texto); }
+    ol { padding-left: 20px; margin: 8px 0 0; }
+    .emergencia {
+      text-align: center; font-size: 0.95rem; color: var(--suave); margin-top: 24px;
+    }
+    .emergencia strong { color: var(--texto); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="logo" aria-hidden="true">SEA</div>
+    <h1>SEA — Sistema de Emergência Acessível</h1>
+    <p class="subtitulo">Um jeito rápido e acessível de pedir ajuda em uma emergência.</p>
+
+    <section class="cartao" id="android">
+      <h2>Android</h2>
+      <p>Baixe o aplicativo e instale no seu celular.</p>
+      <a class="botao principal" href="/baixar/sea.apk" download>Baixar o app (APK)</a>
+      <details>
+        <summary>Como instalar</summary>
+        <ol>
+          <li>Toque em <strong>Baixar o app</strong> e aguarde o download.</li>
+          <li>Abra o arquivo <strong>SEA.apk</strong> na notificação ou na pasta Downloads.</li>
+          <li>Se o Android pedir, permita a instalação de <strong>apps desconhecidos</strong> para o navegador.</li>
+          <li>Toque em <strong>Instalar</strong> e depois em <strong>Abrir</strong>.</li>
+        </ol>
+      </details>
+    </section>
+
+    <section class="cartao" id="web">
+      <h2>iPhone, computador ou sem instalar</h2>
+      <p>Use o SEA direto pelo navegador, sem baixar nada.</p>
+      <a class="botao secundario" href="/app/">Usar no navegador</a>
+    </section>
+
+    <p class="emergencia">
+      Em caso de emergência, ligue também:<br>
+      <strong>190</strong> Polícia · <strong>192</strong> SAMU · <strong>193</strong> Bombeiros
+    </p>
+  </main>
+  <script>
+    // Destaca a opção certa para o aparelho de quem abriu o link.
+    var ua = navigator.userAgent || '';
+    if (/android/i.test(ua)) {
+      document.querySelector('#android .botao').classList.add('destaque');
+    } else {
+      document.querySelector('#web .botao').classList.remove('secundario');
+      document.querySelector('#web .botao').classList.add('principal');
+      var main = document.querySelector('main');
+      main.insertBefore(document.getElementById('web'), document.getElementById('android'));
+    }
+  </script>
+</body>
+</html>

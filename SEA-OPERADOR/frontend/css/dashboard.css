@@ -1,0 +1,200 @@
+/* dashboard.css — cartões de estatística, filtros e tabela de ocorrências */
+
+.cartoes-estatisticas{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:16px;
+}
+
+.cartao-estatistica{
+  background:var(--cor-branco);
+  border:1px solid var(--cor-cinza-claro);
+  border-radius:var(--raio-lg);
+  box-shadow:var(--sombra-suave);
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  text-decoration:none;
+  color:inherit;
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+
+.cartao-estatistica:hover{
+  transform:translateY(-2px);
+  box-shadow:var(--sombra-media, var(--sombra-suave));
+  border-color:var(--cor-azul-primario);
+}
+
+/* ---------- Relatórios (gráficos do dashboard) ---------- */
+
+#secaoRelatorios select{
+  padding:9px 10px;
+  border-radius:var(--raio-sm);
+  border:1px solid var(--cor-cinza-claro);
+  background:var(--cor-branco-gelo);
+  font-size:0.8125rem;
+  color:var(--cor-texto);
+}
+
+.grade-graficos{
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:18px;
+  padding:20px;
+}
+
+.grafico-card{
+  border:1px solid var(--cor-cinza-claro);
+  border-radius:var(--raio-md, var(--raio-sm));
+  padding:14px 16px;
+}
+
+.grafico-card--largo{
+  grid-column:span 2;
+}
+
+.grafico-card h4{
+  font-size:0.8125rem;
+  font-weight:700;
+  color:var(--cor-texto-suave);
+  margin-bottom:10px;
+}
+
+.grafico-card__area{
+  position:relative;
+  height:260px;
+}
+
+@media (max-width:820px){
+  .grade-graficos{
+    grid-template-columns:1fr;
+  }
+  .grafico-card--largo{
+    grid-column:span 1;
+  }
+}
+
+.cartao-estatistica__topo{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.cartao-estatistica__icone{
+  width:38px;height:38px;
+  border-radius:var(--raio-sm);
+  display:flex;align-items:center;justify-content:center;
+}
+
+.cartao-estatistica__numero{
+  font-size:1.75rem;
+  font-weight:800;
+  color:var(--cor-azul-escuro-2);
+  line-height:1;
+}
+
+.cartao-estatistica__descricao{
+  font-size:0.8125rem;
+  color:var(--cor-texto-suave);
+}
+
+.cartao-estatistica--nova .cartao-estatistica__icone{ background:var(--cor-aguardando-fundo); color:var(--cor-aguardando); }
+.cartao-estatistica--atendimento .cartao-estatistica__icone{ background:var(--cor-atendimento-fundo); color:var(--cor-atendimento); }
+.cartao-estatistica--finalizada .cartao-estatistica__icone{ background:var(--cor-finalizada-fundo); color:var(--cor-finalizada); }
+.cartao-estatistica--total .cartao-estatistica__icone{ background:var(--cor-azul-claro); color:var(--cor-azul-primario); }
+
+.filtros-ocorrencias{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  padding:16px 20px;
+  border-bottom:1px solid var(--cor-cinza-claro);
+}
+
+.campo-busca{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:9px 12px;
+  border-radius:var(--raio-sm);
+  border:1px solid var(--cor-cinza-claro);
+  background:var(--cor-branco-gelo);
+  flex:1;
+  min-width:200px;
+  color:var(--cor-texto-suave);
+}
+
+.campo-busca input{
+  border:none;
+  background:transparent;
+  outline:none;
+  font-size:0.8438rem;
+  width:100%;
+  color:var(--cor-texto);
+}
+
+.filtros-ocorrencias select{
+  padding:9px 10px;
+  border-radius:var(--raio-sm);
+  border:1px solid var(--cor-cinza-claro);
+  background:var(--cor-branco-gelo);
+  font-size:0.8125rem;
+  color:var(--cor-texto);
+}
+
+.tabela-ocorrencias{
+  width:100%;
+  border-collapse:collapse;
+  font-size:0.8438rem;
+  min-width:760px;
+}
+
+.tabela-ocorrencias thead th{
+  text-align:left;
+  padding:12px 20px;
+  font-size:0.75rem;
+  text-transform:none;
+  color:var(--cor-texto-suave);
+  font-weight:600;
+  border-bottom:1px solid var(--cor-cinza-claro);
+}
+
+.tabela-ocorrencias tbody td{
+  padding:14px 20px;
+  border-bottom:1px solid var(--cor-cinza-claro);
+  vertical-align:middle;
+}
+
+.tabela-ocorrencias tbody tr:last-child td{ border-bottom:none; }
+.tabela-ocorrencias tbody tr:hover{ background:var(--cor-branco-gelo); }
+
+.linha-numero{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-weight:700;
+  color:var(--cor-azul-escuro-2);
+}
+
+.indicador-nao-lida{
+  width:8px;height:8px;
+  border-radius:50%;
+  background:var(--cor-critico);
+  flex-shrink:0;
+}
+
+.link-acao{
+  color:var(--cor-azul-primario);
+  font-weight:600;
+  font-size:0.8125rem;
+}
+.link-acao:hover{ text-decoration:underline; }
+
+@media (max-width: 980px){
+  .cartoes-estatisticas{ grid-template-columns:repeat(2, 1fr); }
+}
+
+@media (max-width: 560px){
+  .cartoes-estatisticas{ grid-template-columns:1fr; }
+}

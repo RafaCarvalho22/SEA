@@ -1,0 +1,19 @@
+# Dependências (reinstaladas com npm ci)
+node_modules/
+
+# Segredos — NUNCA versionar (use backend/.env.example como modelo)
+.env
+.env.*
+!.env.example
+
+# Arquivos enviados pelos usuários (fotos, imagens do chat)
+backend/uploads/
+
+# Build do app Flutter Web copiado para o backend
+backend/public/app/*
+!backend/public/app/.gitkeep
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+*.log

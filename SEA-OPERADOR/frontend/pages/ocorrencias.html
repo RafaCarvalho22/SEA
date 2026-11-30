@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="../js/tema.js"></script>
+<script src="../js/i18n.js"></script>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<title>SEA — Ocorrências</title>
+<link rel="stylesheet" href="../css/global.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__logo">
+      <div class="sidebar__logo-mark">SEA</div>
+      <div class="sidebar__logo-text">
+        <strong>SEA</strong>
+        <span>Central de Atendimento</span>
+      </div>
+    </div>
+
+    <ul class="nav-menu">
+      <li class="oculto"><a href="dashboard.html" id="linkDashboardMenu"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</a></li>
+      <li><a href="ocorrencias.html" class="ativo"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Ocorrências</a></li>
+      <li><a href="atendimento.html"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-4-1L3 20l1-5.5A8.5 8.5 0 1 1 21 11.5Z"/></svg>Em atendimento</a></li>
+      <li><a href="historico.html"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Histórico</a></li>
+      <li class="oculto"><a href="logs.html" id="linkLogsMenu"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 10h16M4 15h10"/><circle cx="18" cy="17" r="3"/></svg>Logs</a></li>
+      <li class="oculto"><a href="coordenacao.html" id="linkCoordenacaoMenu"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 11l2 2 4-4"/></svg>Coordenação</a></li>
+    </ul>
+
+    <div class="nav-menu__sair">
+      <a href="#" id="btnSair"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>Sair</a>
+    </div>
+  </aside>
+
+  <div class="conteudo">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="botao-menu-mobile" id="btnMenuMobile" aria-label="Abrir menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <span class="topbar__titulo">Ocorrências</span>
+      </div>
+
+      <div class="topbar__acoes">
+        <span class="status-online">Online</span>
+        <button class="btn-icone" id="btnNotificacoes" aria-label="Notificações">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+          <span class="badge-contador" id="badgeNotificacoes" style="display:none;">0</span>
+        </button>
+        <a class="topbar__operador" href="perfil.html">
+          <div class="avatar" id="avatarOperador">RA</div>
+          <div>
+            <div class="nome" id="nomeOperadorTopo">Operador</div>
+            <div class="cargo">Operador de Central</div>
+          </div>
+        </a>
+      </div>
+    </header>
+
+    <main class="pagina">
+
+      <section class="card" style="margin-top:0;">
+        <div class="card__cabecalho">
+          <h3>Ocorrências ativas</h3>
+        </div>
+
+        <div class="filtros-ocorrencias">
+          <div class="campo-busca">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="inputBusca" placeholder="Pesquisar ocorrência...">
+          </div>
+
+          <select id="filtroStatus" aria-label="Filtrar por status">
+            <option value="">Status: todos</option>
+            <option>Aguardando</option>
+            <option>Em atendimento</option>
+          </select>
+
+          <select id="filtroTipo" aria-label="Filtrar por tipo">
+            <option value="">Tipo: todos</option>
+            <option>Polícia</option>
+            <option>SAMU</option>
+            <option>Bombeiros</option>
+            <option>Secretaria dos Direitos Humanos</option>
+            <option>Delegacia da Mulher</option>
+            <option>Disque-Denúncia</option>
+            <option>Polícia Rodoviária Federal</option>
+            <option>Polícia Federal</option>
+            <option>Polícia Civil</option>
+            <option>Polícia Rodoviária Estadual</option>
+          </select>
+
+          <select id="filtroPrioridade" aria-label="Filtrar por prioridade">
+            <option value="">Prioridade: todas</option>
+            <option>Baixa</option>
+            <option>Média</option>
+            <option>Alta</option>
+            <option>Crítica</option>
+          </select>
+
+          <select id="filtroOperador" aria-label="Filtrar por operador">
+            <option value="">Operador: todos</option>
+            <option value="SEM_OPERADOR">Sem operador</option>
+            <!-- Demais operadores preenchidos via JS, em ordem alfabética -->
+          </select>
+
+          <select id="ordenarPor" aria-label="Ordenar ocorrências">
+            <option value="chamado_desc">Ordem de chamado (mais recente primeiro)</option>
+            <option value="chamado_asc">Ordem de chamado (mais antiga primeiro)</option>
+          </select>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table class="tabela-ocorrencias" aria-label="Lista de ocorrências ativas">
+            <thead>
+              <tr>
+                <th>Nº</th>
+                <th>Tipo</th>
+                <th>Prioridade</th>
+                <th>Status</th>
+                <th>Data/hora</th>
+                <th>Localização</th>
+                <th>Operador</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+            <tbody id="corpoTabelaOcorrencias">
+              <!-- Preenchido via JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <p id="mensagemVazia" class="oculto" style="padding:20px;text-align:center;color:var(--cor-texto-suave);">
+          Nenhuma ocorrência encontrada com os filtros selecionados.
+        </p>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/websocket.js"></script>
+<script src="../js/notificacoes.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/tour.js"></script>
+<script src="../js/ocorrencias.js"></script>
+</body>
+</html>

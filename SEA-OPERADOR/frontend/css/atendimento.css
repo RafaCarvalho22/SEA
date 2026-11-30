@@ -1,0 +1,77 @@
+/* atendimento.css — lista de atendimentos em andamento do operador */
+
+.lista-atendimentos{
+  display:flex;
+  flex-direction:column;
+}
+
+.item-atendimento{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:16px 20px;
+  border-bottom:1px solid var(--cor-cinza-claro);
+  text-decoration:none;
+  color:inherit;
+  transition:background .12s ease;
+}
+
+.item-atendimento:last-child{ border-bottom:none; }
+
+.item-atendimento:hover{ background:var(--cor-branco-gelo); }
+
+.item-atendimento .avatar{
+  width:44px;height:44px;
+  font-size:0.9375rem;
+  flex-shrink:0;
+}
+
+.item-atendimento__corpo{
+  flex:1;
+  min-width:0;
+}
+
+.item-atendimento__topo{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.item-atendimento__nome{
+  font-weight:700;
+  font-size:0.875rem;
+}
+
+.item-atendimento__numero{
+  font-size:0.75rem;
+  color:var(--cor-texto-suave);
+}
+
+.item-atendimento__ultima-mensagem{
+  margin-top:3px;
+  font-size:0.8125rem;
+  color:var(--cor-texto-suave);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.item-atendimento__meta{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:6px;
+  flex-shrink:0;
+}
+
+.estado-vazio{
+  padding:48px 20px;
+  text-align:center;
+  color:var(--cor-texto-suave);
+}
+
+.estado-vazio svg{
+  color:var(--cor-cinza-claro);
+  margin-bottom:12px;
+}

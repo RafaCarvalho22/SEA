@@ -1,0 +1,31 @@
+/* =========================================================
+   logs.css
+   Etiquetas coloridas por tipo de ação na tela de auditoria.
+   A cor é só um reforço: o rótulo em texto ("Finalizou", "Cancelou")
+   sempre aparece, para a tela continuar legível em impressão,
+   daltonismo ou tema escuro.
+   ========================================================= */
+
+.etiqueta-log {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.etiqueta-log--neutra   { background: rgba(120, 130, 145, 0.16); color: #5a6472; }
+.etiqueta-log--azul     { background: rgba(46, 108, 168, 0.16);  color: #2f6fa8; }
+.etiqueta-log--verde    { background: rgba(46, 125, 50, 0.16);   color: #2e7d32; }
+.etiqueta-log--vermelha { background: rgba(198, 40, 40, 0.16);   color: #c62828; }
+.etiqueta-log--laranja  { background: rgba(230, 81, 0, 0.16);    color: #e65100; }
+.etiqueta-log--roxa     { background: rgba(142, 36, 170, 0.16);  color: #8e24aa; }
+
+/* No tema escuro o texto precisa clarear para manter contraste. */
+[data-tema='escuro'] .etiqueta-log--neutra   { color: #aab3c0; }
+[data-tema='escuro'] .etiqueta-log--azul     { color: #7fb3e0; }
+[data-tema='escuro'] .etiqueta-log--verde    { color: #7fc784; }
+[data-tema='escuro'] .etiqueta-log--vermelha { color: #ef8b8b; }
+[data-tema='escuro'] .etiqueta-log--laranja  { color: #f0a45e; }
+[data-tema='escuro'] .etiqueta-log--roxa     { color: #cf8fe0; }

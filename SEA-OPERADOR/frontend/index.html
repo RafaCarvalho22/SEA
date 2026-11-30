@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<script src="js/tema.js"></script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>SEA — redirecionando...</title>
+<script>
+  // Ponto de entrada: encaminha para o dashboard se houver sessão ativa,
+  // caso contrário encaminha para o login.
+  const token = localStorage.getItem('sea_token');
+  window.location.replace(token ? 'pages/dashboard.html' : 'login.html');
+</script>
+</head>
+<body></body>
+</html>
